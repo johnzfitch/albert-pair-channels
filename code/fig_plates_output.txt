@@ -1,0 +1,17 @@
+building ledger
+lualatex: major issue: So far, you have not checked for MiKTeX updates.
+building field
+FIG. 3  u_diag along diag(1,-0.6,-0.4), D along diag(1,0.35,-1.35), w = unit vector at packed index 3 (real part of the (2,3) entry)
+building alcove
+FIG. 5  520 sampled pairs requested, 520 plotted (each with its inverse: 1040 points)
+FIG. 5  general position: stabilizer dimensions {8: 520}, relative threshold 1e-8, smallest gap 10^11.9
+FIG. 5  spread sigma = 1, 200 pairs: t_1 in [0.011, 0.017]
+FIG. 5  spread sigma = 5, 200 pairs: t_1 in [0.117, 0.182]
+building separation
+FIG. 4  |xi q| = 0.0e+00
+FIG. 4  max relative drift of the ten pair words of thm:gauge along the path: 8.7e-15
+FIG. 4  max drift of tr U^k (k <= 3) along the path:     5.0e-13
+FIG. 4  rank of U1 - U2 for t > 0: [24]  threshold 1e-09 relative, smallest gap 10^12.0
+FIG. 4  dim Fix(U2^-1 U1) at t = 3: 3; contains e: 7.6e-14; closed under the Jordan product: 6.1e-14; associative: 4.6e-14
+FIG. 4  relative payload separation at t = 3: median 0.313, largest singular value 0.662
+done

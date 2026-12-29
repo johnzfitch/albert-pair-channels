@@ -1,0 +1,9 @@
+PASS the gradients agree with exact five-point quotients along a direction (n = 3)
+PASS the gradients vanish on the orbit directions ([L_a, L_b]x) at four pairs a, b
+PASS rank 10 at a pair (n = 2)  rank 10
+PASS rank 21 at a triple (n = 3)  rank 21
+PASS (a) the 210 words of 10 inputs are independent  rank 210
+PASS (b) the 253 words of 11 inputs have rank 27*11 - 52 = 245  rank 245
+PASS (c) the 47 words with the 12th input have gradients in it of rank 27  rank 27
+PASS the 300 words of 12 inputs have rank 27*12 - 52 = 272, as (b) and (c) give  rank 272
+ranks modulo 2^61 - 1; inputs with entries in {-2,...,2}, seed 20261017

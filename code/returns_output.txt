@@ -1,0 +1,13 @@
+PASS A_1  = <x,y> z / 26
+PASS A_26 = (3/14)(a o z - <a,z>e/3),  a = Pi_V(x x y)
+PASS A_52 = -(1/3) D z,  D = [L_x,L_y]
+PASS A_273 = (1/2)(<x,z>y - <y,z>x) + (1/3) D z
+PASS A_324 = (1/2)(<x,z>y + <y,z>x) - A_1 - A_26
+PASS A_1 lands in V
+PASS A_26 lands in V
+PASS A_52 lands in V
+PASS A_273 lands in V
+PASS A_324 lands in V
+PASS A_52 = -B^iso_52 z
+PASS A_26 = (3/14) Pi_V(L_a z)
+PASS bridge constant sqrt(27/26)/sqrt(702) = 1/26

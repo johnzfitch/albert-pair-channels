@@ -1,0 +1,35 @@
+% FIG. 1 of "Pair channels, polar transport, and the generic compact stratum on the
+% Albert algebra" (FIG. 2 of the unified manuscript r13): the three Peirce views
+% S_a = J_{1/2}(e_a) as edge pairs of one triangle.  The second line of the grey
+% annotation is changed from r13, which named the mismatch map of a companion paper.
+% Input inside a tikzpicture-capable environment; colors figInk, figGrey, figAmber,
+% figBlue are defined in the paper preamble (the es_figure palette).
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize, text=figInk},
+  vtx/.style={circle, draw=figInk, line width=0.7pt, fill=white,
+              minimum size=6.5mm, inner sep=0pt},
+  edge/.style={line width=0.8pt, figInk},
+  viewA/.style={line width=6pt, figAmber, opacity=0.35, line cap=round},
+  viewB/.style={line width=6pt, figBlue, opacity=0.35, line cap=round}]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.6,0);
+  \coordinate (C) at (2.3,3.4);
+  % S_1 = J_12 + J_31 (amber), S_2 = J_12 + J_23 (blue); J_12 is shared
+  \draw[viewA] ($(A)!0.10!(B)+(0,-0.07)$) -- ($(A)!0.90!(B)+(0,-0.07)$);
+  \draw[viewA] ($(A)!0.10!(C)+(-0.06,0.04)$) -- ($(A)!0.90!(C)+(-0.06,0.04)$);
+  \draw[viewB] ($(A)!0.22!(B)+(0,0.07)$) -- ($(A)!0.78!(B)+(0,0.07)$);
+  \draw[viewB] ($(B)!0.10!(C)+(0.06,0.04)$) -- ($(B)!0.90!(C)+(0.06,0.04)$);
+  \draw[edge] (A) -- (B) -- (C) -- cycle;
+  \node[vtx] at (A) {$e_1$};
+  \node[vtx] at (B) {$e_2$};
+  \node[vtx] at (C) {$e_3$};
+  \node at ($(A)!0.5!(B)+(0,-0.32)$) {$J_{12}$};
+  \node at ($(A)!0.5!(C)+(-0.42,0.08)$) {$J_{31}$};
+  \node at ($(B)!0.5!(C)+(0.42,0.08)$) {$J_{23}$};
+  \node[text=figAmber, anchor=east] at (-0.55,1.55) {$S_1=J_{12}\oplus J_{31}$};
+  \node[text=figBlue, anchor=west] at (5.15,1.55) {$S_2=J_{12}\oplus J_{23}$};
+  \node[text=figGrey, font=\scriptsize, align=center] at (2.3,-1.05)
+    {each edge lies in exactly two of the three views, so
+     $\dim(S_1\oplus S_2\oplus S_3)=48=24+24$;\\
+     summing $\Pi^0_a$ of the squares of the three views recovers $r\circ r$};
+\end{tikzpicture}

@@ -1,0 +1,421 @@
+exact_rows.py --- the exact and representation-theory rows of the verification
+python 3.14.6, numpy 2.5.0, master seed 20260809
+
+==============================================================================
+ROW prop:fixtures
+   table quantity : cubic identities, fundamental formula, N by Newton, Gram
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS Gram of tr(E_i o E_j) = diag(1,1,1,2 I_24)   [max|resid| = 0]
+PASS x^# o x = N(x) e  (4 draws)   [max|resid| = 0]
+PASS x^## = N(x) x   [max|resid| = 0]
+PASS <x^#, x> = 3 N(x)   [max|resid| = 0]
+PASS <x, x times v> = 2 <x^#, v>   [max|resid| = 0]
+PASS Cayley-Hamilton x^3 - p1 x^2 + s2 x - N e = 0 with N = (p1^3-3p1p2+2p3)/6   [max|resid| = 0]
+PASS tr(x^#) = sigma_2(x)   [max|resid| = 0]
+PASS Newton N = a1a2a3 - a1|a|^2 - a2|b|^2 - a3|c|^2 + 2Re((ab)c)  (cross-check against the matrix formula)   [max|resid| = 0]
+PASS fundamental formula P(P(x)y) = P(x)P(y)P(x)  (2 draws, 27x27 over Q)   [max|resid| = 0]
+PASS N(P(x)y) = N(x)^2 N(y)   [max|resid| = 0]
+VALUE  table: 0   computed: 0   -> MATCH
+   (section time 0.3 s)
+
+==============================================================================
+ROW prop:residue
+   table quantity : tr(u x v) = -<u,v>;  u x v = 2 u o v - <u,v> e
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS tr(x times y) = tr x tr y - <x,y> on J (4 draws)   [max|resid| = 0]
+PASS tr(u times v) = -<u,v> on V (4 draws)   [max|resid| = 0]
+PASS u times v = 2 u o v - <u,v> e on V (4 draws)   [max|resid| = 0]
+VALUE  table: 0   computed: 0   -> MATCH
+   (section time 0.1 s)
+
+==============================================================================
+ROW prop:shared
+   table quantity : Peirce dimensions, shared square
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS e_1: rank of Pi^1, Pi^1/2, Pi^0 = (1, 16, 10) (expected (1,16,10)); sum = I and idempotent   [max|resid| = 0]
+PASS e_2: rank of Pi^1, Pi^1/2, Pi^0 = (1, 16, 10) (expected (1,16,10)); sum = I and idempotent   [max|resid| = 0]
+PASS e_3: rank of Pi^1, Pi^1/2, Pi^0 = (1, 16, 10) (expected (1,16,10)); sum = I and idempotent   [max|resid| = 0]
+PASS dim J_12 = rank(Pi^1/2_1 Pi^1/2_2) = 8 (expected 8)
+PASS dim J_23 = rank(Pi^1/2_2 Pi^1/2_3) = 8 (expected 8)
+PASS dim J_31 = rank(Pi^1/2_3 Pi^1/2_1) = 8 (expected 8)
+PASS dim E_off = 24 (expected 24)
+PASS sum_a H_a(pi_a r) = r o r, draw 1   [max|resid| = 0]
+PASS sum_a H_a(pi_a r) = r o r, draw 2   [max|resid| = 0]
+PASS sum_a H_a(pi_a r) = r o r, draw 3   [max|resid| = 0]
+VALUE  table: 0   computed: 0   -> MATCH
+   (section time 0.4 s)
+
+##############################################################################
+# representation theory from the root systems (shared by several rows)
+##############################################################################
+       F4: 48 roots, 24 positive, rho = (11/2,5/2,3/2,1/2), |W| = 1152 (orbit of rho)
+       F4 fundamental weights (Bourbaki): w1=(1,1,0,0) w2=(2,1,1,0) w3=(3/2,1/2,1/2,1/2) w4=(1,0,0,0)
+       D4: 24 roots, 12 positive, rho = (3,2,1,0), |W| = 192
+       Weyl dimensions of w4, w1, w3, 2w4, w2: [26, 52, 273, 324, 1274]
+       Freudenthal ch V(w4) equals {24 short roots} + 2 e^0: True
+       Freudenthal dominant multiplicities V(w1): {'(1,1,0,0)': 1, '(1,0,0,0)': 1, '(0,0,0,0)': 4}
+       Freudenthal dominant multiplicities V(w3): {'(3/2,1/2,1/2,1/2)': 1, '(1,1,0,0)': 2, '(1,0,0,0)': 5, '(0,0,0,0)': 9}
+   (section time 0.0 s)
+
+==============================================================================
+ROW sec:certificate
+   table quantity : ch Lambda^2 V against ch V(w1) + ch V(w3)
+   table category : exact-comp.      table value: residue 0; 325=52+273
+------------------------------------------------------------------------------
+PASS Weyl dims of w4,w1,w3,2w4,w2 = 26,52,273,324,1274   [computed [26, 52, 273, 324, 1274]]
+PASS ch V = 24 short roots + 2 e^0 is the Freudenthal character of V(w4)
+       number of unordered pairs i<j of the 26 weights: 325; dim V(w1) = 52; dim V(w3) = 273
+PASS ch Lambda^2 V - ch V(w1) - ch V(w3) = 0 weight by weight   [sum |residue| = 0 over 145 weights]
+VALUE  table: residue 0   computed: 0   -> MATCH
+VALUE  table: 325=52+273   computed: 325=52+273   -> MATCH
+PASS (extra, proof text) ch Sym^2 V - ch V(0) - ch V(w4) - ch V(2w4) = 0; 351 = 1+26+324   [sum |residue| = 0; dim Sym^2 = 351]
+
+==============================================================================
+ROW thm:ledger
+   table quantity : the decomposition 1+26+52+273+324
+   table category : exact      table value: 676
+------------------------------------------------------------------------------
+       V(x)V   = V(0,0,0,0) dim 1 mult 1; V(1,0,0,0) dim 26 mult 1; V(1,1,0,0) dim 52 mult 1; V(3/2,1/2,1/2,1/2) dim 273 mult 1; V(2,0,0,0) dim 324 mult 1
+       Sym^2 V = V(0,0,0,0) dim 1 mult 1; V(1,0,0,0) dim 26 mult 1; V(2,0,0,0) dim 324 mult 1
+       Alt^2 V = V(1,1,0,0) dim 52 mult 1; V(3/2,1/2,1/2,1/2) dim 273 mult 1
+PASS V(x)V = V(0)+V(w4)+V(w1)+V(w3)+V(2w4), each multiplicity 1 (Brauer)
+PASS Sym^2 V = 1+26+324 and Alt^2 V = 52+273 (Brauer)
+PASS sum of dim x mult over the decomposition = 26^2   [computed 676]
+VALUE  table: 676   computed: 1+26+52+273+324 = 676   -> MATCH
+
+==============================================================================
+ROW prop:general
+   table quantity : sum_R m_R^2 dim D_R
+   table category : exact      table value: 5
+------------------------------------------------------------------------------
+       Brauer multiplicities in V(x)V: [1, 1, 1, 1, 1]
+       D_R = R for every constituent is taken from the paper (F4 has trivial centre and -1 in W, so every irreducible is self-dual of real type); it is not recomputed. The direct count below does not depend on it.
+PASS sum m_R^2 over the computed decomposition = 5   [computed 5]
+PASS direct count: trivial multiplicity in (ch V)^4 = dim_R (V^{x4})^F4 = 5   [computed 5]
+VALUE  table: 5   computed: 5   -> MATCH
+
+==============================================================================
+ROW bcor:arity
+   table quantity : dim (V^{x4})^{F4} = 5
+   table category : exact      table value: 5
+------------------------------------------------------------------------------
+PASS trivial multiplicity in (ch V)^{x4} by Brauer's formula   [computed 5]
+VALUE  table: 5   computed: 5   -> MATCH
+       (the explicit basis I_R is checked after the projectors are built, in the sec:projectors block)
+
+==============================================================================
+ROW prop:chevalley
+   table quantity : Sym^k trivial multiplicity, k=2..6
+   table category : exact      table value: 1,1,1,1,2
+------------------------------------------------------------------------------
+PASS k=1: dim Sym^k = 26, trivial multiplicity 0, #{2a+3b=k} = 0
+PASS k=2: dim Sym^k = 351, trivial multiplicity 1, #{2a+3b=k} = 1
+PASS k=3: dim Sym^k = 3276, trivial multiplicity 1, #{2a+3b=k} = 1
+PASS k=4: dim Sym^k = 23751, trivial multiplicity 1, #{2a+3b=k} = 1
+PASS k=5: dim Sym^k = 142506, trivial multiplicity 1, #{2a+3b=k} = 1
+PASS k=6: dim Sym^k = 736281, trivial multiplicity 2, #{2a+3b=k} = 2
+PASS dim Sym^6 V = 736281   [computed 736281]
+VALUE  table: 1,1,1,1,2 (k=2..6)   computed: 1,1,1,1,2   -> MATCH
+
+==============================================================================
+ROW prop:fullcarrier
+   table quantity : multiplicities of 1 and 26 in J(x)J; dim Hom(J^3,J)
+   table category : exact      table value: 2; 3; 16
+------------------------------------------------------------------------------
+       J(x)J = V(0,0,0,0) dim 1 mult 2; V(1,0,0,0) dim 26 mult 3; V(1,1,0,0) dim 52 mult 1; V(3/2,1/2,1/2,1/2) dim 273 mult 1; V(2,0,0,0) dim 324 mult 1
+PASS J(x)J = 2.1 + 3.26 + 52 + 273 + 324
+PASS dim Hom(1 (x) J, J) = mult of 1 in J(x)J = 2   [computed 2]
+PASS dim Hom(26 (x) J, J) = mult of 26 in J(x)J = 3   [computed 3]
+PASS dim Hom(J^{x3}, J) = sum m^2 = 4+9+3 = 16   [computed 16]
+PASS direct count: trivial multiplicity in (ch J)^{x4} = 16   [computed 16]
+VALUE  table: 2; 3; 16   computed: 2, 3, 16 (direct 16)   -> MATCH
+
+==============================================================================
+ROW prop:ladder
+   table quantity : dim Hom(V^3,V), dim Hom(J^3,J) under F4 and Spin(8)
+   table category : exact      table value: 5, 16, 181, 360
+------------------------------------------------------------------------------
+       Spin(8) is taken as the long-root subgroup D4 of F4 (frame stabilizer, thm:ladderf); the branching is then computed, not entered.
+       V restricted to D4: V(0,0,0,0) dim 1 mult 2; V(1/2,1/2,1/2,-1/2) dim 8 mult 1; V(1/2,1/2,1/2,1/2) dim 8 mult 1; V(1,0,0,0) dim 8 mult 1
+       J restricted to D4: V(0,0,0,0) dim 1 mult 3; V(1/2,1/2,1/2,-1/2) dim 8 mult 1; V(1/2,1/2,1/2,1/2) dim 8 mult 1; V(1,0,0,0) dim 8 mult 1
+PASS V| = 2.1 + 8v + 8s + 8c and J| = 3.1 + 8v + 8s + 8c
+       V(x)V restricted to D4: V(0,0,0,0) dim 1 mult 7; V(1/2,1/2,1/2,-1/2) dim 8 mult 6; V(1/2,1/2,1/2,1/2) dim 8 mult 6; V(1,0,0,0) dim 8 mult 6; V(1,1,0,0) dim 28 mult 3; V(1,1,1,-1) dim 35 mult 1; V(1,1,1,1) dim 35 mult 1; V(2,0,0,0) dim 35 mult 1; V(1,1,1,0) dim 56 mult 2; V(3/2,1/2,1/2,-1/2) dim 56 mult 2; V(3/2,1/2,1/2,1/2) dim 56 mult 2
+PASS V(x)V| = 7.1 + 6(8v+8s+8c) + 3.28 + (35v+35s+35c) + 2(56v+56s+56c)
+       J(x)J restricted to D4: dim 1 mult 12; dim 8 mult 8; dim 8 mult 8; dim 8 mult 8; dim 28 mult 3; dim 35 mult 1; dim 35 mult 1; dim 35 mult 1; dim 56 mult 2; dim 56 mult 2; dim 56 mult 2
+PASS F4 on V: 5   [sum m^2 5, direct 5]
+PASS F4 on J: 16   [sum m^2 16, direct 16]
+PASS Spin(8) on V: 181   [sum m^2 181, direct 181]
+PASS Spin(8) on J: 360   [sum m^2 360, direct 360]
+VALUE  table: 5, 16, 181, 360   computed: 5, 16, 181, 360   -> MATCH
+   (section time 0.4 s)
+
+==============================================================================
+ROW prop:stralg
+   table quantity : dim Der(J), dim str(J) (rank over Q)
+   table category : exact      table value: 52; 79
+------------------------------------------------------------------------------
+PASS rank over Q of the 351 brackets [L_Ei, L_Ej], i<j   [computed 52]
+PASS rank over Q of {L_Ei} u {[L_Ei, L_Ej]}   [computed 79]
+PASS rank over Q of {L_Ei} alone = 27 (x -> L_x injective)   [computed 27]
+PASS all 351 brackets satisfy the 6943 derivation equations exactly (integer product, no modulus)   [max|A vec(4[L_i,L_j])| = 0]
+PASS derivation equations: rank mod p = 2^31-1 is 677, nullity 52; since rank mod p <= rank over Q, dim Der(J) <= 52, and the 52 independent inner derivations give dim Der(J) = 52 exactly
+VALUE  table: 52; 79   computed: 52, 79   -> MATCH
+   (section time 1.2 s)
+
+==============================================================================
+ROW thm:moment
+   table quantity : mu = -a^{-1} beta  (the beta beta* = a^2 I half is battery.py's row)
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS a = tr_J(L_u L_v)/<u,v> on V = 3 = a_{3,8} = 1 + 8(3-2)/4   [computed 3]
+PASS <D,E>_f = -tr(DE) is nondegenerate on the 52-element basis
+PASS draw 1: mu(u,v) solved from <mu,D>_f = <Du,v> over the 52 basis derivations equals -(1/a)[L_u,L_v]   [max|entry of mu + beta/3| = 0]
+PASS draw 2: mu(u,v) solved from <mu,D>_f = <Du,v> over the 52 basis derivations equals -(1/a)[L_u,L_v]   [max|entry of mu + beta/3| = 0]
+PASS draw 3: mu(u,v) solved from <mu,D>_f = <Du,v> over the 52 basis derivations equals -(1/a)[L_u,L_v]   [max|entry of mu + beta/3| = 0]
+PASS (extra) beta beta* D = 9 D for all 52 basis derivations, adjoints in the trace-form metrics of sec:projectors
+VALUE  table: 0   computed: 0   -> MATCH
+   (section time 0.4 s)
+
+==============================================================================
+ROW sec:projectors
+   table quantity : tr Pi_R, sum, idempotence, orthogonality
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+       Projectors built on J(x)J (729-dim) as integer matrices M_R = D Pi_R with D = 2830464; Pi_26 = (3/28)C*C, Pi_52 = (1/9)beta*beta, Pi_1 = delta delta^T, Pi_273 = Pi_Alt - Pi_52, Pi_324 = Pi_Sym - Pi_1 - Pi_26; adjoints in the trace-form metrics of sec:projectors.
+PASS tr Pi_1 = 1
+PASS tr Pi_26 = 26
+PASS tr Pi_52 = 52
+PASS tr Pi_273 = 273
+PASS tr Pi_324 = 324
+PASS sum_R Pi_R = Pi_V (x) Pi_V (the identity of V(x)V)   [max|resid| x D = 0]
+PASS Pi_1^2 = Pi_1   [max|resid| x D^2 = 0]
+PASS Pi_1 self-adjoint in the tensor trace form   [max|resid| = 0]
+PASS Pi_26^2 = Pi_26   [max|resid| x D^2 = 0]
+PASS Pi_26 self-adjoint in the tensor trace form   [max|resid| = 0]
+PASS Pi_52^2 = Pi_52   [max|resid| x D^2 = 0]
+PASS Pi_52 self-adjoint in the tensor trace form   [max|resid| = 0]
+PASS Pi_273^2 = Pi_273   [max|resid| x D^2 = 0]
+PASS Pi_273 self-adjoint in the tensor trace form   [max|resid| = 0]
+PASS Pi_324^2 = Pi_324   [max|resid| x D^2 = 0]
+PASS Pi_324 self-adjoint in the tensor trace form   [max|resid| = 0]
+PASS Pi_1 Pi_26 = 0   [max|entry| x D^2 = 0]
+PASS Pi_1 Pi_52 = 0   [max|entry| x D^2 = 0]
+PASS Pi_1 Pi_273 = 0   [max|entry| x D^2 = 0]
+PASS Pi_1 Pi_324 = 0   [max|entry| x D^2 = 0]
+PASS Pi_26 Pi_52 = 0   [max|entry| x D^2 = 0]
+PASS Pi_26 Pi_273 = 0   [max|entry| x D^2 = 0]
+PASS Pi_26 Pi_324 = 0   [max|entry| x D^2 = 0]
+PASS Pi_52 Pi_273 = 0   [max|entry| x D^2 = 0]
+PASS Pi_52 Pi_324 = 0   [max|entry| x D^2 = 0]
+PASS Pi_273 Pi_324 = 0   [max|entry| x D^2 = 0]
+VALUE  table: 0   computed: 0   -> MATCH
+       traces ['1', '26', '52', '273', '324'] sum to 676 (thm:ledger cross-check)
+
+   [bcor:arity, extra] independence of I_R(x,y,z,w) = <Pi_R(x(x)y), Pi_R(z(x)w)>
+PASS bcor:arity: the five I_R evaluated at 8 random rational quadruples in V have rank 5 over Q (expected 5)
+   (section time 3.4 s)
+
+==============================================================================
+ROW prop:unarycov
+   table quantity : grad q = 2x, grad(N|_V) = x*x
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS d/dt q(x+th) at 0 = <2x, h> for x,h in V (4x3 draws, exact 5-point rule)   [max|resid| = 0]
+PASS d/dt N(x+th) at 0 = <x*x, h>, x*x = Pi_V(x o x), x,h in V   [max|resid| = 0]
+VALUE  table: 0   computed: 0   -> MATCH
+PASS (extra, statement of prop:unarycov) multiplicity of V in Sym^k V = floor((k+2)/3), k=1..7: computed [1, 1, 1, 2, 2, 2, 3]
+   (section time 0.2 s)
+
+==============================================================================
+ROW cor:probes
+   table quantity : dimensions of the blind algebras (rank over Q)
+   table category : exact      table value: 28,8,0; 52,28,8,0
+------------------------------------------------------------------------------
+       probes: p1,p2,p3 = W1 (p,q,k), p4 = W2 p; certificates of p1: (Fraction(25, 1), Fraction(151, 1), Fraction(52, 1))
+PASS f4 joint annihilator of p1..pm, m=1,2,3: [28, 8, 0]
+PASS str joint annihilator of p1..pm, m=1..4 (p1 in the cone): [52, 28, 8, 0]
+VALUE  table: 28,8,0; 52,28,8,0   computed: 28,8,0 and 52,28,8,0   -> MATCH
+   (section time 2.6 s)
+
+==============================================================================
+ROW prop:arity-n
+   table quantity : P_n - Q_n = 2(n^2-13n+26), crossing at n=11
+   table category : exact      table value: -8 at n=10, +8 at n=11
+------------------------------------------------------------------------------
+PASS P_n = 3n + 4 C(n,2) = 2n^2 + n and P_n - Q_n = 2(n^2-13n+26), n = 3..30
+PASS P_n < Q_n for 3<=n<=10; first n with P_n > Q_n is 11
+       n=10: P=210 Q=218; n=11: P=253 Q=245
+       Q_n = 27n - 52 uses the generic orbit dimension 52, recomputed exactly at W1 in the thm:gauge block (rank 52 of D -> (Dp,Dq,Dk)).
+VALUE  table: -8 at n=10, +8 at n=11   computed: -8 at n=10, +8 at n=11   -> MATCH
+   (section time 0.0 s)
+
+==============================================================================
+ROW prop:face
+   table quantity : N on the face; dim J_1(c)^o (rank over Q)
+   table category : exact      table value: 0; 9
+------------------------------------------------------------------------------
+PASS c = e1+e2: dim J_1(c) = rank Pi^1_c = 10 (10), dim J_0(c) = 1 (1)
+PASS d_N(b_i,b_j,b_k) = 0 for all 220 basis triples of J_1(c), so the cubic form N vanishes identically on J_1(c)   [max|d_N| = 0]
+PASS N(x) = 0 at 3 random face points (Newton N)
+PASS dim J_1(c)^o = dim J_1(c) - rank(<., c>) = 9
+PASS (extra, item 5) d_N(P,Q,e3) = (1/3) B_H2(P,Q) on J_0(e3), B_H2(P,P) = p1 p2 - |p12|^2 (4 draws)   [max|resid| = 0]
+       items (2)-(4) (SO(9) invariants, Spin(9) centre, relative spectrum) are not computed here
+VALUE  table: 0; 9   computed: 0; dim 9   -> MATCH
+   (section time 0.1 s)
+
+==============================================================================
+ROW prop:compat
+   table quantity : rank Psi, rank Delta_P (over Q); ker Delta_P = im Psi
+   table category : exact      table value: 24; 24; equal
+------------------------------------------------------------------------------
+PASS basis vectors E_3..E_26 lie in E_off
+PASS dim S1+S2+S3 = 48 (48)
+PASS rank Psi = 24 (24)
+PASS rank Delta_P on S1+S2+S3 = 24 (24)
+PASS Delta_P Psi = 0 and im Psi in S1+S2+S3
+PASS dim ker Delta_P = 48 - 24 = 24 = rank Psi, hence ker Delta_P = im Psi
+PASS dim ker Pi^1/2_a = [11, 11, 11] (11 each)
+PASS dim of the intersection of the three kernels = 3 (3), containing e1,e2,e3
+PASS dim ker pi_Eoff = 3 (3)
+VALUE  table: 24; 24; equal   computed: rank Psi 24, rank Delta_P 24, ker=im   -> MATCH
+   (section time 0.1 s)
+
+==============================================================================
+ROW prop:cone
+   table quantity : diagonal of eps e + sum r o r (3 draws); d2+d3-d1 at diag(100,1,1)
+   table category : exact      table value: 0; -98
+------------------------------------------------------------------------------
+PASS diagonal of eps e + sum_l r_l o r_l = (eps+a12+a31, eps+a12+a23, eps+a23+a31), and d1+d2-d3 = eps+2a12 cyclically (3 draws of 3 lanes, eps = 1/10)
+PASS diag(100,1,1): d2+d3-d1 = -98 < eps for every eps > 0
+PASS diag(100,1,1) - (1/10)e is diagonal with entries >= 0, so the target is in {q >= eps e} at eps = 1/10 while violating the inequality
+VALUE  table: 0; -98   computed: 0; -98   -> MATCH
+   (section time 0.1 s)
+
+==============================================================================
+ROW prop:lift
+   table quantity : ||Pi_{J1(c)}(q+eps e-q)|| at eps=1/20 versus the transverse lift
+   table category : exact      table value: eps sqrt2 = sqrt2/20; 0
+------------------------------------------------------------------------------
+PASS Pi_{J1(c)}(eps e) = eps c
+PASS ||Pi_{J1(c)}(eps e)||^2 = 1/200 = (sqrt2/20)^2 = 2 eps^2
+PASS ||Pi_{J1(c)}(eps (e-c))||^2 = 0
+PASS dim B_c = 11; B_c o B_c in B_c (Pi^1/2_c of all 66 basis products = 0); e in B_c
+PASS example q = diag(2,3,0)+c-slot (1/2,1/3,0..): positive in J_1(c) (trace 5, det_F 203/36 > 0); q + eps(e-c) has (tr, sigma2, N) = (Fraction(101, 20), Fraction(53, 9), Fraction(203, 720)), all > 0
+VALUE  table: eps sqrt2 = sqrt2/20; 0   computed: norm^2 = 1/200 (= 2/400); 0   -> MATCH
+   (section time 0.1 s)
+
+==============================================================================
+ROW sec:nested
+   table quantity : sparse blocks (4, 32/9, 1792/81)
+   table category : exact      table value: 229376/729
+------------------------------------------------------------------------------
+PASS paper's sparse p,q,r equal saturation.py's P,Q,R
+PASS albert_exact's Cayley-Dickson units satisfy e_a e_b = +e_c on the paper's oriented Fano cycles (123),(145),(176),(246),(257),(347),(365)
+PASS certificates (tr, sigma2, N) = [('-1', '-5', '2'), ('0', '-4', '0'), ('0', '-3', '0')]; paper (-1,-5,2),(0,-4,0),(0,-3,0)
+sparse triple (3+7+11): flag order [2, 1, 0], row-bundle sizes [3, 7, 11], column-bundle sizes [3, 7, 11]
+   strictly block lower triangular: True
+   det D_0 (3x3) = 4
+   det D_1 (7x7) = 32/9
+   det D_2 (11x11) = 1792/81
+   product = 229376/729
+   det of the reordered minor = 229376/729
+PASS triple blocks = (4, 32/9, 1792/81)   [computed ['4', '32/9', '1792/81']]
+PASS product = 229376/729 = 7*2^15/3^6   [computed 229376/729]
+
+sparse pair (3+7), one-based columns 1..7,28,30,32: flag order [1, 0], row-bundle sizes [3, 7], column-bundle sizes [3, 7]
+   strictly block lower triangular: True
+   det D_0 (3x3) = -2
+   det D_1 (7x7) = -16/9
+   product = 32/9
+   det of the reordered minor = 32/9
+PASS (extra, same paragraph) pair blocks (-2, -16/9), det M_10 = 32/9   [computed ['-2', '-16/9'], 32/9]
+VALUE  table: 229376/729   computed: 229376/729   -> MATCH
+   (section time 0.0 s)
+
+==============================================================================
+ROW thm:gauge
+   table quantity : orbit and quotient dimensions (rank over Q)
+   table category : exact      table value: 54=44+10; 81=52+29; 28->21->14->8
+------------------------------------------------------------------------------
+PASS W2 pair: rank of D -> (Dp,Dq) over the 52 basis derivations = 44; stabilizer 8; 54 - 44 = 10
+PASS W1 triple: orbit rank 52; stabilizer 0; 81 - 52 = 29
+       context: W1 lower-arity Jacobian rank 21 (witnesses.py row), 29 - 21 = 8
+PASS x12 (c-slot), x23 (a-slot), x31 (b-slot) lie in J_12, J_23, J_31
+PASS annihilator chain of q=diag(1,2,3), +x12, +x23, +x31: [28, 21, 14, 8]
+PASS pair (q, K = diag(1/2,5,7/3) + x12 + x23 + x31) has stabilizer 8
+VALUE  table: 54=44+10; 81=52+29; 28->21->14->8   computed: 54=44+10; 81=52+29; 28->21->14->8   -> MATCH
+   (section time 0.9 s)
+
+==============================================================================
+ROW thm:gauge
+   table quantity : <x12 o x23, x31> = 3 d_N(x12, x23, x31)
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS 5 random rational edge triples   [max|resid| = 0]
+PASS (extra) the 14-dim annihilator of {q, x12, x23} fixes a 1-dim subspace of J_31, which contains x12 o x23 (in J_31: True)
+VALUE  table: 0   computed: 0   -> MATCH
+   (section time 0.5 s)
+
+==============================================================================
+ROW lem:cicj
+   table quantity : [L_z, L_{c_k}] = 0 for z in J_ij, all three edges
+   table category : exact      table value: 0
+------------------------------------------------------------------------------
+PASS edge J_12: every entry of [L_z, L_c3] is 0 for the 8 basis z (hence all z)   [max|entry| = 0]
+PASS edge J_12: [L_z, L_c2] = -[L_z, L_c1]
+PASS edge J_23: every entry of [L_z, L_c1] is 0 for the 8 basis z (hence all z)   [max|entry| = 0]
+PASS edge J_23: [L_z, L_c3] = -[L_z, L_c2]
+PASS edge J_31: every entry of [L_z, L_c2] is 0 for the 8 basis z (hence all z)   [max|entry| = 0]
+PASS edge J_31: [L_z, L_c1] = -[L_z, L_c3]
+VALUE  table: 0   computed: 0   -> MATCH
+   (section time 0.0 s)
+
+==============================================================================
+ROW rem:rankr
+   table quantity : exponent of the residual det_F(S)^e under the 1/3 rule, rank r = 2
+   table category : exact      table value: e = 1 - r/3 = 1/3
+------------------------------------------------------------------------------
+       the paper does not give its face element; this script uses S = diag(2,2,0) + c-slot (1/5,1/2,0,...,0) in J_1(e1+e2), det_F = 4 - 29/100
+PASS det_F(S) = a1 a2 - |c|^2 = 371/100 = N(S + (e-c))
+PASS ambient N(S) = 0 on the face (prop:face(1))
+PASS homogeneity degrees from det(lam X) = lam^r det(X), lam = 7/5: rank-2 face det_F: 2, ambient N: [3] (the rank-1 face determinant is the coefficient of the idempotent, degree 1 by definition)
+       det(e^{-delta} S) with delta = (1/3) log det(S) = det(S)^{-r/3} det(S) = det(S)^{1-r/3}: exponents r=3: 0, r=2: 1/3, r=1: 2/3
+PASS exponent 1 - r/3 is 0 only at r = 3
+PASS with delta_F = (1/r_F) log det_F the exponent is 1 - r_F/r_F = 0 at every rank
+PASS (371/100)^(1/3) = 1.5480725261 (float); exact rational bracket 1.5480725^3 < 371/100 < 1.5480726^3
+VALUE  table: e = 1 - r/3 = 1/3   computed: det_F(S)^(1-r/3) with r=2: (371/100)^(1/3), exponent 1/3; 1.5480725 < value < 1.5480726   -> MATCH
+   (section time 0.0 s)
+
+==============================================================================
+SUMMARY (one line per table row; MATCH requires every check in the row to pass)
+==============================================================================
+prop:fixtures    MATCH    table: 0                                  computed: 0
+prop:residue     MATCH    table: 0                                  computed: 0
+prop:shared      MATCH    table: 0                                  computed: 0
+sec:certificate  MATCH    table: residue 0                          computed: 0
+sec:certificate  MATCH    table: 325=52+273                         computed: 325=52+273
+thm:ledger       MATCH    table: 676                                computed: 1+26+52+273+324 = 676
+prop:general     MATCH    table: 5                                  computed: 5
+bcor:arity       MATCH    table: 5                                  computed: 5
+prop:chevalley   MATCH    table: 1,1,1,1,2 (k=2..6)                 computed: 1,1,1,1,2
+prop:fullcarrier MATCH    table: 2; 3; 16                           computed: 2, 3, 16 (direct 16)
+prop:ladder      MATCH    table: 5, 16, 181, 360                    computed: 5, 16, 181, 360
+prop:stralg      MATCH    table: 52; 79                             computed: 52, 79
+thm:moment       MATCH    table: 0                                  computed: 0
+sec:projectors   MATCH    table: 0                                  computed: 0
+prop:unarycov    MATCH    table: 0                                  computed: 0
+cor:probes       MATCH    table: 28,8,0; 52,28,8,0                  computed: 28,8,0 and 52,28,8,0
+prop:arity-n     MATCH    table: -8 at n=10, +8 at n=11             computed: -8 at n=10, +8 at n=11
+prop:face        MATCH    table: 0; 9                               computed: 0; dim 9
+prop:compat      MATCH    table: 24; 24; equal                      computed: rank Psi 24, rank Delta_P 24, ker=im
+prop:cone        MATCH    table: 0; -98                             computed: 0; -98
+prop:lift        MATCH    table: eps sqrt2 = sqrt2/20; 0            computed: norm^2 = 1/200 (= 2/400); 0
+sec:nested       MATCH    table: 229376/729                         computed: 229376/729
+thm:gauge[dims]  MATCH    table: 54=44+10; 81=52+29; 28->21->14->8  computed: 54=44+10; 81=52+29; 28->21->14->8
+thm:gauge[triality] MATCH    table: 0                                  computed: 0
+lem:cicj         MATCH    table: 0                                  computed: 0
+rem:rankr        MATCH    table: e = 1 - r/3 = 1/3                  computed: det_F(S)^(1-r/3) with r=2: (371/100)^(1/3), exponent 1/3; 1.5480725 < value < 1.5480726
+total runtime 13.7 s

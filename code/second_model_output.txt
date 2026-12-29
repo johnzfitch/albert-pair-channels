@@ -1,0 +1,10 @@
+PASS (1) the 27 coordinate vectors of (y, m) are a basis of J
+PASS     the square of (y, m) is the square in J on the basis
+PASS     and on the sums of two basis vectors, so everywhere  351 pairs
+PASS (2) a, b, s are positive definite, a b = s D, D D* = 1 and det D = 1
+PASS     s^2 = P(a) b^2 in J
+PASS     U = P(s^-1)P(a)P(b) is (y, m) -> (D y D*, m D*) on the basis
+PASS     control: with m D in the place of m D* it fails  at 18 basis vectors
+PASS     tr U = r + 3s with s = 2 Re tr D, r = |tr D|^2  s = 14/5, r = 53/25, tr U^k = 263/25, -821/625, -13033/15625, -1424709/390625
+PASS (3) the three relations hold for all x, y (grid 10 x 10)
+PASS     and at the traces of the matrix U of (2)

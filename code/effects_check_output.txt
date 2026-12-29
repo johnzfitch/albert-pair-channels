@@ -1,0 +1,3 @@
+
+== prop:effects ==
+prop:effects  5 receivers x 5 sources, rand_pos(3,1): max ||E_j - U Ehat_j||/||E_j|| = 5.2e-15; max ||sum E_j - e||/||e|| = 2.3e-15; moment output max rel = 5.6e-16

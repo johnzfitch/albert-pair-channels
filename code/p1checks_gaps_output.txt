@@ -1,0 +1,8 @@
+boundary eps=0.01: Peirce block sizes 10 | 16 | 1
+boundary eps=0.0001: Peirce block sizes 10 | 16 | 1
+cor:rank24: ranks over 200 pairs [24], relative threshold 1e-9, smallest gap 10^11.7
+general position of the 400 pairs behind those transports: stabilizer dimensions {8: 400}
+rem:residuerecovers pair: stabilizer dimension 8 (gap 10^14.1)
+rem:residuerecovers: rank d(I_10,U) = 52, relative threshold 1e-7, gap 10^8.8
+rem:residuerecovers pair: stabilizer dimension 8 (gap 10^14.0)
+rem:residuerecovers: rank d(I_10,U, x) = 54, relative threshold 1e-7, full rank (54 input coordinates), no gap; sigma_min/sigma_max = 5.1e-04

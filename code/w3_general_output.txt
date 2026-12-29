@@ -1,0 +1,12 @@
+PASS both W3 triples are traceless
+W3 stacked action: rank 5 over the 5 channels
+W3 pivot output coordinates: [0, 1, 3, 4, 5]
+W3 5x5 minor determinant: 4067110/117
+general Euclidean Jordan trace lemma  tr(L_x L_y) = a<x,y> + b tr x tr y
+   r=3 d=1: a=5/4 b=1/4   (a=(d+4)/4 -> 5/4) ok
+   r=3 d=2: a=3/2 b=1/2   (a=(d+4)/4 -> 3/2) ok
+   r=3 d=4: a=2 b=1   (a=(d+4)/4 -> 2) ok
+   r=3 d=8: a=3 b=2   (a=(d+4)/4 -> 3) ok
+PASS a_{r,d} = 1 + d(r-2)/4 and b = d/4 for r=2..5, d=1,2,4,8
+PASS the general formula reproduces the H_3(O) model
+cross-product Schur law  CC* = (dim J + 1)/3 : [(1, Fraction(7, 3)), (2, Fraction(10, 3)), (4, Fraction(16, 3)), (8, Fraction(28, 3))]

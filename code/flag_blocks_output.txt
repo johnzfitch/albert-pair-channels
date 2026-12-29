@@ -1,0 +1,14 @@
+W1 (3+7+11): flag order [2, 1, 0], row-bundle sizes [3, 7, 11], column-bundle sizes [3, 7, 11]
+   strictly block lower triangular: True
+   det D_0 (3x3) = -3
+   det D_1 (7x7) = 4140448/9
+   det D_2 (11x11) = -16208353777664/81
+   product = 67109845982021353472/243
+   det of the reordered minor = 67109845982021353472/243
+
+W2 (3+7): flag order [1, 0], row-bundle sizes [3, 7], column-bundle sizes [3, 7]
+   strictly block lower triangular: True
+   det D_0 (3x3) = -6
+   det D_1 (7x7) = -2260096/9
+   product = 4520192/3
+   det of the reordered minor = 4520192/3

@@ -1,0 +1,196 @@
+polar_rows.py   master seed 20260809   numpy 2.5.0
+Der(J): rank of span{[L_i,L_j]} = 52 at relative threshold 1e-8, gap 10^14.8
+
+== thm:ladderf  (36, 16, 28) ==   [t = 0.0 s]
+dim {D in Der : D e3 = 0}            = 36   (threshold 1e-8, gap 10^14.8)
+rank of D -> D e3 (orbit dim of e3)   = 16   (threshold 1e-8, gap 10^14.8)
+dim {D : D e_a = 0, a = 1,2,3}        = 28   (threshold 1e-8, gap 10^14.9)
+smallest of the three gaps: 10^14.8
+so(8) acts trivially on span(e1,e2,e3): max |D e_a| = 3.1e-16
+
+== prop:spin8  (2, 12, 7) ==   [t = 0.0 s]
+dim End_{F4}(J)     = dim commutant of Der(J) on J   = 2  (threshold 1e-8, gap 10^14.5)
+dim End_{Spin8}(J)  = dim commutant of so(8) on J    = 12  (threshold 1e-8, gap 10^14.7)
+dim End_{Spin8}(V)  = dim commutant of so(8) on V    = 7  (threshold 1e-8, gap 10^14.7)
+(so(8) preserves V: residual 1.0e-15)   smallest gap 10^14.5
+
+== thm:polar  (U in Aut(J); AA* = P(S); det_J S~ = 1)   25 draws at each sigma in (0.5, 1.0, 2.0, 4.0) ==   [t = 3.2 s]
+|U(x o y) - Ux o Uy| / |x||y|  (3 random x,y per pair)     max 9.0e-13   (sigma=0.5: 2.1e-15, sigma=1: 2.1e-15, sigma=2: 6.1e-15, sigma=4: 9.0e-13)
+|U e - e|                                                  max 5.0e-12   (sigma=0.5: 8.3e-15, sigma=1: 7.8e-15, sigma=2: 2.8e-14, sigma=4: 5.0e-12)
+|U* U - I|  (trace-form adjoint)                           max 1.7e-11   (sigma=0.5: 4.7e-14, sigma=1: 4.5e-14, sigma=2: 1.1e-13, sigma=4: 1.7e-11)
+|A A* - P(S)| / |P(S)|                                     max 7.9e-15   (sigma=0.5: 5.9e-15, sigma=1: 7.7e-15, sigma=2: 6.9e-15, sigma=4: 7.9e-15)
+|A - P(S^{1/2}) U| / |A|                                   max 2.7e-12   (sigma=0.5: 7.4e-15, sigma=1: 5.3e-15, sigma=2: 1.8e-14, sigma=4: 2.7e-12)
+|det_J(e^{-delta} S) - 1|                                  max 4.9e-12   (sigma=0.5: 3.4e-15, sigma=1: 5.6e-15, sigma=2: 3.1e-14, sigma=4: 4.9e-12)
+all three thm:polar residuals together: max 5.0e-12
+
+== cor:dilationsplit  (delta = (log det q + log det K)/3)   same 100 pairs ==   [t = 3.3 s]
+|delta - (log det_J q + log det_J K)/3|  (absolute)        max 1.2e-12   (sigma=0.5: 2.2e-15, sigma=1: 1.8e-15, sigma=2: 6.9e-15, sigma=4: 1.2e-12)
+same, relative to |delta|                                  max 5.8e-13   (sigma=0.5: 1.1e-15, sigma=1: 8.9e-16, sigma=2: 3.4e-15, sigma=4: 5.8e-13)
+
+== prop:symmetries  (U(K,q)U(q,K) = I; U(q^-1,K^-1) = U(q,K))   same 100 pairs ==   [t = 3.3 s]
+|U(K,q) U(q,K) - I|  (trace-form Frobenius)                max 1.0e-11   (sigma=0.5: 3.3e-14, sigma=1: 2.4e-14, sigma=2: 7.4e-14, sigma=4: 1.0e-11)
+|U(q^-1,K^-1) - U(q,K)|                                    max 1.3e-11   (sigma=0.5: 2.8e-14, sigma=1: 3.8e-14, sigma=2: 7.5e-14, sigma=4: 1.3e-11)
+
+== prop:vis  (U(gq,gK) = g U g^-1, g random F_4 element)   same 100 pairs ==   [t = 3.5 s]
+|U(gq,gK) - g U g^-1|  (trace-form Frobenius)              max 2.8e-11   (sigma=0.5: 2.8e-14, sigma=1: 2.9e-14, sigma=2: 1.0e-13, sigma=4: 2.8e-11)
+median 3.0e-14; first draw 1.8e-14; g orthogonal to 3.2e-15
+
+== prop:shared-frame  (U = I on a shared frame)   100 draws ==   [t = 3.6 s]
+q = g diag(lambda), K = g diag(mu), lambda, mu = exp(N(0,1)^3), g random F_4 element
+|U(q,K) - I|  (trace-form Frobenius): max 1.0e-13, median 1.2e-14
+
+== prop:relspec  (scaling and swap of the relative spectrum)   same 100 pairs ==   [t = 3.6 s]
+scaling: max_k |lam_k(sq,tK) - (t/s) lam_k| / ((t/s) lam_k) max 5.5e-12   (sigma=0.5: 4.8e-15, sigma=1: 5.9e-15, sigma=2: 3.5e-14, sigma=4: 5.5e-12)
+swap: max_k |lam_k(K,q) - 1/lam_k(q,K)| / (1/lam_k)        max 4.8e-12   (sigma=0.5: 4.5e-15, sigma=1: 6.9e-15, sigma=2: 2.4e-14, sigma=4: 4.8e-12)
+(s, t log-uniform in [0.1, 10]; eigenvalues sorted; both together max 5.5e-12)
+
+== thm:parity  (U(s,t) = U(-s,-t) for q = exp(s u), K = exp(t v))   50 draws ==   [t = 3.7 s]
+u, v = rand_V (trace-form unit, traceless); (s,t) ~ U[0.05,2.0]^2
+bivariate |U(s,t) - U(-s,-t)|:            max 6.5e-14, median 1.9e-14
+one-parameter s=t=eps |U(eps) - U(-eps)|: max 8.6e-14, median 1.8e-14
+
+== thm:curvature row 1  (residual slope 4; alignment with [L_u,L_v])   10 draws ==   [t = 3.8 s]
+eps = [0.4, 0.2, 0.1, 0.05, 0.025]; slope = least-squares fit of log|Log U - eps^2 [L_u,L_v]/2| on log eps
+slope: min 3.995, max 4.000, median 3.997
+alignment cos(Log U, [L_u,L_v]) at eps=0.025 (trace-form Frobenius): min 1.000000, max 1.000000
+
+== thm:curvature row 2  (the grading [p,p] in k: [L_x,L_y] is a derivation)   100 draws ==   [t = 4.0 s]
+x, y, a, b standard normal in packed coordinates of J
+relative distance of [L_x,L_y] from span Der(J):           max 2.2e-15
+derivation defect |C(a o b) - Ca o b - a o Cb|/|C||a||b|:  max 4.1e-17
+trace-form skewness |C* + C|/|C|:                          max 0.0e+00
+
+== thm:mixedcartan  (the four mixed jets at (e,e))   10 draws ==   [t = 4.0 s]
+u, v = rand_V; 4-point mixed central difference, Richardson-extrapolated over steps h=4e-03 and h/2
+d_s d_t R|0        vs u o v:                      max rel. 1.8e-10
+d_s d_t (tr R/3)|0 vs <u,v>/3:                    max rel. 4.1e-09
+d_s d_t Pi_V R|0   vs u o v - <u,v>e/3:           max rel. 1.7e-10
+   (exact identity u o v - <u,v>e/3 = Pi_V(u x v)/2: max rel. 6.0e-16)
+d_s d_t xi|0       vs [L_u,L_v]/2:                max rel. 4.5e-09
+all four jets together: max 4.5e-09
+
+== generic-pair rows: prop:su3, cor:stratum, prop:weights, cor:fixthree, prop:spectralcert, thm:chartest (numeric), cor:tracerec (numeric), rem:logdomain ==   [t = 4.1 s]
+
+######## sampler: 400 pairs at sigma = 1; polar factor by polar ########
+general position: pair stabilizer dims in f4 (threshold 1e-8) {8: 400}; smallest gap 10^13.3; draws not in general position: 0
+accuracy of U: max |U e - e| 1.1e-14; max |U* U - I| 6.8e-14
+prop:su3 (first 20): dim h [8], threshold 1e-8, smallest gap 10^13.6
+prop:su3 (first 20): dim [h,h] [8], threshold 1e-8, smallest gap 10^14.3
+prop:su3 (first 20): dim C_f(h) [8], threshold 1e-7, smallest gap 10^14.1
+prop:su3 (first 20): Log U relative distance from C_f(h) max 6.4e-14 (from Der(J) max 6.4e-14)
+cor:stratum (first 40): (dim z, dim [z,z], dim Z(z)) at threshold 1e-7 {(10, 8, 2): 40}; smallest gap over the three cuts 10^12.5
+prop:weights row 1: pattern (3,6,6,6,2,2,2), the 3 at angle 0, in 400 of 400 draws (|angle| clusters at tolerance 1e-7: largest within-cluster spread 9.0e-16, smallest between-cluster separation 8.9e-06)
+prop:weights row 2: max over 400 draws of | |2 pi (t_i-t_j)| (wrapped) - multiplicity-2 angle | = 7.5e-16 rad  (sign choice: max |sum t_k - nearest integer| = 8.2e-17)
+cor:fixthree: dim Fix_J U at threshold 1e-8 {3: 400}; smallest gap 10^12.0
+prop:spectralcert row 1 (first 200): dim Fix_J U at threshold 1e-7 {3: 200}; smallest gap 10^12.1; min over draws of min_lambda |lambda+1| = 1.989
+prop:spectralcert row 2 (first 200; U - I in a trace-form orthonormal basis): min sigma_24/sigma_1 = 0.027, max sigma_25/sigma_1 = 4.8e-14, smallest gap sigma_24/sigma_25 10^12.1
+thm:chartest det_num/trig     ratio over 400 draws: min 1.000000000000 max 1.000000000000 (max |ratio-1| 8.2e-14)
+thm:chartest e24_num/trig     ratio over 400 draws: min 1.000000000000 max 1.000000000000 (max |ratio-1| 1.5e-13)
+thm:chartest poly/trig (det)  ratio over 400 draws: min 1.000000000000 max 1.000000000000 (max |ratio-1| 1.8e-15)
+thm:chartest poly/trig (e24)  ratio over 400 draws: min 0.999999136900 max 1.000001584189 (max |ratio-1| 1.6e-06)
+   |e24(U-I)| ranges over [2.3e-33, 1.9e-29]
+cor:tracerec numeric (supplementary): max_{m<=3} |tr U^m - (p_m q_m + 3(p_m+q_m))| = 4.9e-13
+rem:logdomain: f-defect |X - Pi_Der X|/|X|, X = real principal log of U: max 1.0e-13 over 400 draws; largest |eigen-angle| of U = 0.066 pi
+
+######## sampler: 400 pairs at sigma = 2 (the spread of the 200-pair experiment of p1checks.py); polar factor by polar ########
+general position: pair stabilizer dims in f4 (threshold 1e-8) {8: 400}; smallest gap 10^13.2; draws not in general position: 0
+accuracy of U: max |U e - e| 5.5e-14; max |U* U - I| 2.4e-13
+prop:su3 (first 20): dim h [8], threshold 1e-8, smallest gap 10^13.4
+prop:su3 (first 20): dim [h,h] [8], threshold 1e-8, smallest gap 10^14.2
+prop:su3 (first 20): dim C_f(h) [8], threshold 1e-7, smallest gap 10^14.0
+prop:su3 (first 20): Log U relative distance from C_f(h) max 7.2e-14 (from Der(J) max 7.1e-14)
+cor:stratum (first 40): (dim z, dim [z,z], dim Z(z)) at threshold 1e-7 {(10, 8, 2): 40}; smallest gap over the three cuts 10^12.4
+prop:weights row 1: pattern (3,6,6,6,2,2,2), the 3 at angle 0, in 400 of 400 draws (|angle| clusters at tolerance 1e-7: largest within-cluster spread 1.9e-15, smallest between-cluster separation 8.5e-04)
+prop:weights row 2: max over 400 draws of | |2 pi (t_i-t_j)| (wrapped) - multiplicity-2 angle | = 3.6e-15 rad  (sign choice: max |sum t_k - nearest integer| = 1.2e-16)
+cor:fixthree: dim Fix_J U at threshold 1e-8 {3: 400}; smallest gap 10^12.1
+prop:spectralcert row 1 (first 200): dim Fix_J U at threshold 1e-7 {3: 200}; smallest gap 10^12.1; min over draws of min_lambda |lambda+1| = 1.887
+prop:spectralcert row 2 (first 200; U - I in a trace-form orthonormal basis): min sigma_24/sigma_1 = 0.023, max sigma_25/sigma_1 = 4.7e-14, smallest gap sigma_24/sigma_25 10^12.1
+thm:chartest det_num/trig     ratio over 400 draws: min 1.000000000000 max 1.000000000000 (max |ratio-1| 2.8e-13)
+thm:chartest e24_num/trig     ratio over 400 draws: min 1.000000000000 max 1.000000000000 (max |ratio-1| 4.8e-13)
+thm:chartest poly/trig (det)  ratio over 400 draws: min 1.000000000000 max 1.000000000000 (max |ratio-1| 2.0e-15)
+thm:chartest poly/trig (e24)  ratio over 400 draws: min 0.999999996880 max 1.000000004633 (max |ratio-1| 4.6e-09)
+   |e24(U-I)| ranges over [2.9e-21, 2.4e-16]
+cor:tracerec numeric (supplementary): max_{m<=3} |tr U^m - (p_m q_m + 3(p_m+q_m))| = 1.2e-12
+rem:logdomain: f-defect |X - Pi_Der X|/|X|, X = real principal log of U: max 1.0e-13 over 400 draws; largest |eigen-angle| of U = 0.219 pi
+
+######## sampler: 400 pairs from the FIG. 6 polar family, sigma ~ U[0.4,6.5] (drawn range [0.44, 6.49]); polar factor by polar ########
+general position: pair stabilizer dims in f4 (threshold 1e-8) {8: 400}; smallest gap 10^12.0; draws not in general position: 0
+accuracy of U: max |U e - e| 3.2e-09; max |U* U - I| 1.6e-08
+prop:su3 (first 20): dim h [8], threshold 1e-8, smallest gap 10^12.7
+prop:su3 (first 20): dim [h,h] [8], threshold 1e-8, smallest gap 10^13.4
+prop:su3 (first 20): dim C_f(h) [8], threshold 1e-7, smallest gap 10^13.3
+prop:su3 (first 20): Log U relative distance from C_f(h) max 3.4e-10 (from Der(J) max 3.4e-10)
+cor:stratum (first 40): (dim z, dim [z,z], dim Z(z)) at threshold 1e-7 {(10, 8, 2): 40}; smallest gap over the three cuts 10^8.8
+prop:weights row 1: pattern (3,6,6,6,2,2,2), the 3 at angle 0, in 400 of 400 draws (|angle| clusters at tolerance 1e-7: largest within-cluster spread 2.1e-10, smallest between-cluster separation 4.7e-05)
+prop:weights row 2: max over 400 draws of | |2 pi (t_i-t_j)| (wrapped) - multiplicity-2 angle | = 2.1e-10 rad  (sign choice: max |sum t_k - nearest integer| = 4.5e-12)
+cor:fixthree: dim Fix_J U at threshold 1e-8 {3: 400}; smallest gap 10^8.1
+prop:spectralcert row 1 (first 200): dim Fix_J U at threshold 1e-7 {3: 200}; smallest gap 10^8.1; min over draws of min_lambda |lambda+1| = 0.931
+prop:spectralcert row 2 (first 200; U - I in a trace-form orthonormal basis): min sigma_24/sigma_1 = 0.026, max sigma_25/sigma_1 = 9.4e-10, smallest gap sigma_24/sigma_25 10^8.1
+thm:chartest det_num/trig     ratio over 400 draws: min 0.999999986311 max 1.000000015954 (max |ratio-1| 1.6e-08)
+thm:chartest e24_num/trig     ratio over 400 draws: min 0.999999973085 max 1.000000022298 (max |ratio-1| 2.7e-08)
+thm:chartest poly/trig (det)  ratio over 400 draws: min 0.999999999999 max 1.000000000002 (max |ratio-1| 1.7e-12)
+thm:chartest poly/trig (e24)  ratio over 400 draws: min 0.999538404574 max 1.000281651691 (max |ratio-1| 4.6e-04)
+   |e24(U-I)| ranges over [1.5e-46, 1.2e-02]
+cor:tracerec numeric (supplementary): max_{m<=3} |tr U^m - (p_m q_m + 3(p_m+q_m))| = 2.2e-08
+rem:logdomain: f-defect |X - Pi_Der X|/|X|, X = real principal log of U: max 1.9e-09 over 400 draws; largest |eigen-angle| of U = 0.717 pi
+
+== thm:chartest: the two trigonometric factorizations as identities in t (no U involved) ==   [t = 9.6 s]
+1000 draws (t1,t2) ~ U[0,1)^2, t3 = -t1-t2:
+8(2+x+y)^6(xy-1)^2 / [2^27 prod cos^6 prod cos^2]: min 0.999999999999 max 1.000000000016 (max |ratio-1| 1.6e-11)
+(x-y)^6 Delta(x,y) / [2^24 prod sin^6 prod sin^2]:  min 0.999999979151 max 1.000000005348 (max |ratio-1| 2.1e-08)
+
+== rem:logdomain, supplementary: the U(2) example quoted in the remark ==   [t = 9.7 s]
+rem:logdomain U(2) example at t=3pi/4: principal log diag = [0.+2.356194j 0.-1.570796j]; ratios against diag(i,2i) = 2.3562, -0.7854
+
+== cor:tracerec  (tr U^m = p_m q_m + 3(p_m+q_m), m <= 3; recurrence) --- sympy ==   [t = 9.7 s]
+eigenvalue list from prop:weights: 27 entries
+m=1: simplify(tr U^m - (p_m q_m + 3(p_m+q_m))) = 0
+m=2: simplify(tr U^m - (p_m q_m + 3(p_m+q_m))) = 0
+m=3: simplify(tr U^m - (p_m q_m + 3(p_m+q_m))) = 0
+m=3: simplify(p_m - (x p_{m-1} - y p_{m-2} + p_{m-3})) = 0
+m=4: simplify(p_m - (x p_{m-1} - y p_{m-2} + p_{m-3})) = 0
+m=5: simplify(p_m - (x p_{m-1} - y p_{m-2} + p_{m-3})) = 0
+m=6: simplify(p_m - (x p_{m-1} - y p_{m-2} + p_{m-3})) = 0
+tr U - (r + 3s) = 0
+
+== bcor:ceiling, prop:classrank  (4 x 54 Jacobian of tr U^k, k=1..4) ==   [t = 10.1 s]
+first 10 family pairs (sigma ~ U[0.4,6.5]), A.polar      : ranks at threshold 1e-8 {2: 5, 3: 4, 4: 1}; sigma_2 in [5.64e-07, 4.63]; sigma_3/sigma_1 <= 2.5e-06; smallest gap sigma_2/sigma_3 10^2.5
+10 pairs at sigma = 2      : ranks at threshold 1e-8 {2: 10}; sigma_2 in [0.00949, 0.0397]; sigma_3/sigma_1 <= 4.8e-10; smallest gap sigma_2/sigma_3 10^6.1
+10 pairs at sigma = 1      : ranks at threshold 1e-8 {2: 10}; sigma_2 in [1.09e-05, 2.74e-05]; sigma_3/sigma_1 <= 8.0e-10; smallest gap sigma_2/sigma_3 10^3.7
+10 pairs at sigma = 3      : ranks at threshold 1e-8 {2: 10}; sigma_2 in [0.14, 1.31]; sigma_3/sigma_1 <= 2.3e-09; smallest gap sigma_2/sigma_3 10^6.5
+(central differences in the 54 packed coordinates of (q,K), step 1e-4)
+
+== hyp:chart  (3+3+2+2 Jacobian, 10 x 54; eight draws at spreads 0.45..1.00) ==   [t = 11.8 s]
+sigma=0.450 stab dim 8 | h=1e-4: rank 9, s9/s1 0.025, s10/s1 5.6e-10, gap 10^7.7 | h=1e-3: rank 9, s9/s1 0.025, s10/s1 6.0e-11
+sigma=0.529 stab dim 8 | h=1e-4: rank 9, s9/s1 0.042, s10/s1 7.9e-10, gap 10^7.7 | h=1e-3: rank 9, s9/s1 0.042, s10/s1 6.1e-11
+sigma=0.607 stab dim 8 | h=1e-4: rank 9, s9/s1 0.043, s10/s1 7.7e-10, gap 10^7.8 | h=1e-3: rank 9, s9/s1 0.043, s10/s1 2.3e-10
+sigma=0.686 stab dim 8 | h=1e-4: rank 9, s9/s1 0.043, s10/s1 8.3e-10, gap 10^7.7 | h=1e-3: rank 9, s9/s1 0.043, s10/s1 5.8e-10
+sigma=0.764 stab dim 8 | h=1e-4: rank 9, s9/s1 0.098, s10/s1 2.3e-09, gap 10^7.6 | h=1e-3: rank 9, s9/s1 0.098, s10/s1 2.3e-09
+sigma=0.843 stab dim 8 | h=1e-4: rank 9, s9/s1 0.109, s10/s1 1.4e-09, gap 10^7.9 | h=1e-3: rank 9, s9/s1 0.109, s10/s1 1.4e-09
+sigma=0.921 stab dim 8 | h=1e-4: rank 9, s9/s1 0.116, s10/s1 8.0e-10, gap 10^8.2 | h=1e-3: rank 9, s9/s1 0.116, s10/s1 5.2e-10
+sigma=1.000 stab dim 8 | h=1e-4: rank 9, s9/s1 0.118, s10/s1 1.6e-08, gap 10^6.9 | h=1e-3: rank 9, s9/s1 0.118, s10/s1 1.6e-08
+h=1e-4 summary: ranks [9]; min s9/s1 0.025; max s10/s1 1.6e-08; smallest gap 10^6.9
+supplementary spread sweep (first draw of default_rng(20260809) at each spread; does sigma_10 depend on the step h, and on the spread?):
+  sigma=0.45  h=1e-05: rank 9, s9/s1 2.5e-02, s10/s1 7.3e-09 | h=1e-04: rank 9, s9/s1 2.5e-02, s10/s1 5.6e-10 | h=1e-03: rank 9, s9/s1 2.5e-02, s10/s1 6.0e-11 | h=1e-02: rank 9, s9/s1 2.5e-02, s10/s1 1.3e-10
+  sigma=1.00  h=1e-05: rank 9, s9/s1 1.1e-01, s10/s1 3.8e-08 | h=1e-04: rank 9, s9/s1 1.1e-01, s10/s1 3.7e-08 | h=1e-03: rank 9, s9/s1 1.1e-01, s10/s1 3.7e-08 | h=1e-02: rank 9, s9/s1 1.1e-01, s10/s1 3.7e-08
+  sigma=1.50  h=1e-05: rank 10, s9/s1 4.1e-02, s10/s1 9.6e-07 | h=1e-04: rank 10, s9/s1 4.1e-02, s10/s1 9.6e-07 | h=1e-03: rank 10, s9/s1 4.1e-02, s10/s1 9.6e-07 | h=1e-02: rank 10, s9/s1 4.1e-02, s10/s1 9.6e-07
+  sigma=2.00  h=1e-05: rank 10, s9/s1 1.4e-02, s10/s1 7.1e-06 | h=1e-04: rank 10, s9/s1 1.4e-02, s10/s1 7.1e-06 | h=1e-03: rank 10, s9/s1 1.4e-02, s10/s1 7.1e-06 | h=1e-02: rank 10, s9/s1 1.4e-02, s10/s1 7.1e-06
+  sigma=3.00  h=1e-05: rank 10, s9/s1 2.4e-03, s10/s1 1.7e-04 | h=1e-04: rank 10, s9/s1 2.4e-03, s10/s1 1.7e-04 | h=1e-03: rank 10, s9/s1 2.4e-03, s10/s1 1.7e-04 | h=1e-02: rank 10, s9/s1 2.4e-03, s10/s1 1.7e-04
+  sigma=4.00  h=1e-05: rank 10, s9/s1 1.0e-03, s10/s1 4.4e-05 | h=1e-04: rank 10, s9/s1 1.0e-03, s10/s1 4.4e-05 | h=1e-03: rank 10, s9/s1 1.0e-03, s10/s1 4.4e-05 | h=1e-02: rank 10, s9/s1 1.0e-03, s10/s1 4.3e-05
+
+== sec:boundary  (delta along q = diag(1,1.3,eps) against (log1.3 + log eps + eta)/3) ==   [t = 15.2 s]
+K = rand_pos(default_rng(20260809), eta=3, sigma=1) (first draw, as fig_plates.fig_boundary); log det_J K - eta = 5.3e-15
+eps=1e-01: delta(A.polar) = 0.319926390491147  closed form 0.319926390491148  |diff| 1.7e-15;  |det_R P(S)/54 - cf| 2.4e-15
+eps=3e-02: delta(A.polar) = -0.081397877617495  closed form -0.081397877617497  |diff| 2.0e-15;  |det_R P(S)/54 - cf| 1.1e-15
+eps=1e-02: delta(A.polar) = -0.447601973840217  closed form -0.447601973840200  |diff| 1.7e-14;  |det_R P(S)/54 - cf| 7.1e-15
+eps=3e-03: delta(A.polar) = -0.848926241948930  closed form -0.848926241948845  |diff| 8.4e-14;  |det_R P(S)/54 - cf| 1.3e-14
+eps=1e-03: delta(A.polar) = -1.215130338171564  closed form -1.215130338171549  |diff| 1.6e-14;  |det_R P(S)/54 - cf| 1.5e-14
+eps=3e-04: delta(A.polar) = -1.616454606280388  closed form -1.616454606280194  |diff| 1.9e-13;  |det_R P(S)/54 - cf| 5.2e-14
+eps=1e-04: delta(A.polar) = -1.982658702504080  closed form -1.982658702502897  |diff| 1.2e-12;  |det_R P(S)/54 - cf| 1.2e-12
+eps=3e-05: delta(A.polar) = -2.383982970614401  closed form -2.383982970611543  |diff| 2.9e-12;  |det_R P(S)/54 - cf| 3.6e-12
+eps=1e-05: delta(A.polar) = -2.750187066834964  closed form -2.750187066834246  |diff| 7.2e-13;  |det_R P(S)/54 - cf| 8.5e-12
+max |delta - closed form| over eps in [1e-5, 1e-1] (four decades): 2.9e-12  (A.polar's delta)
+                                   over eps in [1e-4, 1e-1] (three decades): 1.2e-12
+max |delta' - closed form| with delta' = log det_R P(S) / 54, eps in [1e-5,1e-1]: 8.5e-12
+
+total runtime 15.2 s

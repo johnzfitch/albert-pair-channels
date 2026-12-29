@@ -1,0 +1,6 @@
+PASS tr_J(L_x L_y) = 3<x,y> + 2 tr x tr y
+PASS [L_u,L_v] is a derivation
+PASS tr_J([L_p,L_q] D) = 3<Dp,q>
+PASS beta beta* = 9 I
+PASS rational dual basis of V
+PASS C C* = (28/3) I_V

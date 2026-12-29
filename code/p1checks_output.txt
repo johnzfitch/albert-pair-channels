@@ -1,0 +1,19 @@
+PASS tr_J L_x = 9 tr x
+PASS tr_J L_x^3 = 0 on V
+PASS N(x) = -(1/3) tr_V M_x^3
+PASS det_R P(x) = N(x)^18
+PASS det(I+U) = 8(2+x+y)^6(xy-1)^2
+PASS e_24(U-I) = (x-y)^6 Delta(x,y)
+PASS T_2 = T_1^2 - 2T_1 - 2s^2(s+3)
+PASS e_24 in (s,r) form
+regression: rank d(I_10,U) = 52  (expected 52)
+regression: rank d(I_10,U, x) = 54  (expected 54)
+regression: max rank(U-V) over 200 F_4 pairs = 24 (ceiling 24)
+regression: nonzero singular values = 24  24-volume / (3^12 prod|tanh|^8) = 1.000000
+regression: quartic compact term, residual ratios
+   eps=0.080  ||K-e^2C/2||/e^4=8.7868   ||K-e^2C/2-e^4Q4||/e^6=15.7397
+   eps=0.040  ||K-e^2C/2||/e^4=8.7567   ||K-e^2C/2-e^4Q4||/e^6=16.0468
+   eps=0.020  ||K-e^2C/2||/e^4=8.7487   ||K-e^2C/2-e^4Q4||/e^6=16.1246
+   eps=0.010  ||K-e^2C/2||/e^4=8.7467   ||K-e^2C/2-e^4Q4||/e^6=16.1442
+regression: eps=0.01  cond*eps=1.300000  det/N^9=1.0000000000
+regression: eps=0.0001  cond*eps=1.300000  det/N^9=1.0000000000

@@ -1,0 +1,9 @@
+PASS dim f4  52
+PASS dim h (so the orbit of the pair has dimension 44)  8
+PASS dim J^H  9
+PASS dim of the centralizer of h in f4  8
+PASS dim str(J)^H = 9 + 8  17
+PASS dim of the commutant of h in End(J) = 9^2 + 18  99
+PASS dim of the commutant of h in End(V) = 8^2 + 18  82
+PASS     symmetric for the trace form = 36 + 9  45
+PASS     skew for the trace form = 28 + 9  37

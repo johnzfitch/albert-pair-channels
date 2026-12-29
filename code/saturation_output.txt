@@ -1,0 +1,12 @@
+row bundle for A_{p|q,r}: ['tr(0)', 's2(0)', 'N(0)', 'ip(0,1)', 'dxxy(0,1)', 'dxyy(0,1)', 'adjip(0,1)', 'ip(0,2)', 'dxxy(0,2)', 'dxyy(0,2)', 'adjip(0,2)']
+rows scaled by 3: ['dxxy(0,1)', 'dxyy(0,1)', 'dxxy(0,2)', 'dxyy(0,2)']
+Smith normal form diagonal: [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2]
+product of elementary divisors: 256
+cokernel of Z^11 <- image : (Z/2)^8
+original 11x11 integral minor det: 1792
+saturated 11x11 minor: zero-based columns [0, 1, 2, 4, 5, 6, 7, 8, 9, 13, 24]
+   one-based columns [1, 2, 3, 5, 6, 7, 8, 9, 10, 14, 25]  det = 256
+   rational (undoing the 3^4): 256/81
+rank of the 11x27 block over F_7: 11
+rank of the original 11x11 minor over F_7: 10
+rank over F_3: 11  over F_5: 11

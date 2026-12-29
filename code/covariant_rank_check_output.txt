@@ -1,0 +1,3 @@
+trial 0: dim h = 8; dim End(V)^h = 82 (gap 1.1e+14); dim str(J)^h = 17 (gap 8.3e+13)
+trial 1: dim h = 8; dim End(V)^h = 82 (gap 2.1e+14); dim str(J)^h = 17 (gap 1.5e+14)
+trial 2: dim h = 8; dim End(V)^h = 82 (gap 1.5e+14); dim str(J)^h = 17 (gap 1.1e+14)

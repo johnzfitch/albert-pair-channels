@@ -1,0 +1,13 @@
+PASS gradient of tr
+PASS gradient of s2
+PASS gradient of N
+PASS gradients of ip
+PASS gradients of dxxy
+PASS gradients of dxyy
+PASS gradients of adjip
+W1 positivity certificates: [(Fraction(25, 1), Fraction(151, 1), Fraction(52, 1)), (Fraction(29, 1), Fraction(225, 1), Fraction(328, 1)), (Fraction(22, 1), Fraction(120, 1), Fraction(101, 1))]
+W1 rows: 21  rank: 21  pivots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 27, 28, 29, 30, 31, 32, 33, 54, 55, 56]
+W1 minor determinant: 67109845982021353472/243
+W2 positivity certificates: [(Fraction(25, 1), Fraction(178, 1), Fraction(354, 1)), (Fraction(28, 1), Fraction(204, 1), Fraction(286, 1))]
+W2 rows: 10  rank: 10  pivots: [0, 1, 2, 3, 4, 5, 6, 27, 28, 29]
+W2 minor determinant: 4520192/3

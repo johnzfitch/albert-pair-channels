@@ -1,0 +1,54 @@
+dim Der(J) = 52  (gap 6.2e+14)
+
+== 1. witness ==
+char poly of -i[u,v]: [ 1.  0. -6. -4.]  eigenvalues [-2.         -0.73205081  2.73205081]
+exact (sympy, Gaussian-integer entries): char poly of -i[u,v] = lambda**3 - 6*lambda - 4    equals lambda^3 - 6 lambda - 4: True
+eps=0.4: dim stab=8 (gap 1.1e+14); #angle 0 = 3; complex multiplicities [1, 1, 1, 3, 3, 3]
+   multiplicity-6 |angles| of U [np.float64(0.014767492), np.float64(0.037950114), np.float64(0.052717606)]
+   |angles| of W              [np.float64(0.014767492), np.float64(0.037950114), np.float64(0.052717606)]
+   max |multiplicity-6 angle of U - |angle of W|| = 6.4e-16
+   (theta - eps^2 lam/8)/eps^4 = [ 0.0801 -0.0049 -0.0751]
+   det(I+U) = 1.333272e+08   (2^27 = 1.342177e+08)
+   e24 from chartest (x-y)^6 Delta = 1.335e-35  (2^24 prod sin^6 prod sin^2 = 1.335e-35)
+eps=0.2: dim stab=8 (gap 6.8e+13); #angle 0 = 3; complex multiplicities [1, 1, 1, 3, 3, 3]
+   multiplicity-6 |angles| of U [np.float64(0.003668924), np.float64(0.009867993), np.float64(0.013536916)]
+   |angles| of W              [np.float64(0.003668924), np.float64(0.009867993), np.float64(0.013536916)]
+   max |multiplicity-6 angle of U - |angle of W|| = 3.0e-16
+   (theta - eps^2 lam/8)/eps^4 = [ 0.0825 -0.0054 -0.0771]
+   det(I+U) = 1.341585e+08   (2^27 = 1.342177e+08)
+   e24 from chartest (x-y)^6 Delta = 8.665e-50  (2^24 prod sin^6 prod sin^2 = 8.635e-50)
+eps=0.1: dim stab=8 (gap 3.7e+13); #angle 0 = 3; complex multiplicities [1, 1, 1, 3, 3, 3]
+   multiplicity-6 |angles| of U [np.float64(0.000915618), np.float64(0.002491687), np.float64(0.003407305)]
+   |angles| of W              [np.float64(0.000915618), np.float64(0.002491687), np.float64(0.003407305)]
+   max |multiplicity-6 angle of U - |angle of W|| = 3.8e-16
+   (theta - eps^2 lam/8)/eps^4 = [ 0.0831 -0.0055 -0.0776]
+   det(I+U) = 1.342140e+08   (2^27 = 1.342177e+08)
+   e24 from chartest (x-y)^6 Delta = 1.401e-77  (2^24 prod sin^6 prod sin^2 = 3.564e-64)
+eps=0.05: dim stab=8 (gap 1.9e+13); #angle 0 = 3; complex multiplicities [1, 1, 1, 3, 3, 3]
+   multiplicity-6 |angles| of U [np.float64(0.000228801), np.float64(0.000624479), np.float64(0.00085328)]
+   |angles| of W              [np.float64(0.000228801), np.float64(0.000624479), np.float64(0.00085328)]
+   max |multiplicity-6 angle of U - |angle of W|| = 4.2e-16
+   (theta - eps^2 lam/8)/eps^4 = [ 0.0833 -0.0056 -0.0777]
+   det(I+U) = 1.342175e+08   (2^27 = 1.342177e+08)
+   e24 from chartest (x-y)^6 Delta = 9.334e-74  (2^24 prod sin^6 prod sin^2 = 1.315e-78)
+max over eps of the angle disagreement: 6.4e-16
+
+== 2. H3(C) reduction at random generic pairs ==
+trial 0: dim stab=8 (gap 1.1e+14), dim B=9 (gap 2.2e+14), closure 1.2e-15, contains e,q,K 4.7e-15, Peirce [2, 2, 2], dim Der B=8 (gap 7.5e+14), |U B - B| 3.3e-15
+trial 1: dim stab=8 (gap 1.2e+14), dim B=9 (gap 2.7e+14), closure 1.1e-15, contains e,q,K 4.6e-15, Peirce [2, 2, 2], dim Der B=8 (gap 6.4e+14), |U B - B| 8.4e-15
+trial 2: dim stab=8 (gap 6.6e+13), dim B=9 (gap 2.4e+14), closure 1.0e-15, contains e,q,K 4.8e-15, Peirce [2, 2, 2], dim Der B=8 (gap 7.7e+14), |U B - B| 4.8e-15
+
+== 3. det[u,v] formula ==
+max relative residual over 3 draws: 1.4e-15
+
+== 5. basepoint ==
+displaced identity residual 1.5e-14
+||hol - U(q,k)||: trace-form norm on H3(R) block 1.1714e-02; on all of J 1.8147e-02
+
+== 6. class-map rank at the witness ==
+eps=0.2: class map (t1,t2)  singular values [0.01007766 0.00395745]
+eps=0.2: (tr U, tr U^2)     singular values [1.01394088e-02 2.94314858e-08]
+eps=1.0: class map (t1,t2)  singular values [0.17810348 0.07985989]
+eps=1.0: (tr U, tr U^2)     singular values [2.74726013e+00 1.05891837e-04]
+eps=1.5: class map (t1,t2)  singular values [0.30646144 0.11982221]
+eps=1.5: (tr U, tr U^2)     singular values [5.19922183e+00 3.20329287e-03]

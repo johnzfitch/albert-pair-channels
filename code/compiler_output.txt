@@ -1,0 +1,15 @@
+PASS (ae+x)o(be+y) = (ab + q(x,y)/3)e + ay + bx + x*y
+PASS N(ae+x) = a^3 - (a/2) q(x,x) + N(x)
+PASS X^# = XoX - tr(X)X + (tr(X)^2 - q(X,X))e/2
+PASS d(x,y,z) := q(x*y,z) = 3 d_N(x,y,z) on V
+PASS d(x,x,x) = 3 N(x)
+PASS N(x+y)-N(x)-N(y) = 3 d_N(x,x,y) + 3 d_N(x,y,y) = d(x,x,y)+d(x,y,y)
+PASS q(x*x, x*x) = q(x,x)^2 / 6
+PASS (x*x)*x = q(x,x) x / 6
+PASS (x*y)*z + (y*z)*x + (z*x)*y = (q(x,y)z + q(y,z)x + q(z,x)y)/6
+PASS sum_i e_i * e_i = 0
+PASS sum_i e_i * (x * e_i) = (7/3) x
+PASS sum_i (x*e_i)*(y*e_i) = -(x*y)
+PASS sum_i e_i*(x*(y*e_i)) = -(x*y)
+PASS {u,v,p} = P_1(u o v) for u,v in J_{1/2}(p)
+PASS {u,p,v} = P_0(u o v) for u,v in J_{1/2}(p)

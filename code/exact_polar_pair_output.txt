@@ -1,0 +1,8 @@
+PASS (1) a, b, s are positive definite
+PASS     a b = s D with D = diag(i, (4-3i)/5, (3-4i)/5) unitary, det D = 1
+PASS (2) (x-y)^2, x+y+2, Delta(x,y) are not zero  x = 7/5-2/5i, -16/25, 24/5, -576/625
+     tr U = 263/25 = 10.5200 (27 on the flat locus)
+PASS     q, K and P(q^{-1/2})K have distinct eigenvalues
+PASS     the nine words e, q, q^2, K, K^2, qoK, q^2oK, qoK^2, q^2oK^2 span H_3(C): the pair is generic
+PASS (3) tr U and tr U^2 have independent differentials  rank 2
+PASS (4) the ten functions of Remark 6.39 have independent differentials  rank 10 of 10
